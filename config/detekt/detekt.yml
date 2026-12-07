@@ -1,0 +1,8 @@
+# Частковий конфіг detekt — накладається поверх вбудованих дефолтів
+# (buildUponDefaultConfig = true). Тут лише проєктні винятки.
+# Правило «без Float/Double/Random/HashMap у core/sim» додається на Фазі 1.
+
+naming:
+  FunctionNaming:
+    # Composable-функції іменуються в PascalCase.
+    ignoreAnnotated: ['Composable']
