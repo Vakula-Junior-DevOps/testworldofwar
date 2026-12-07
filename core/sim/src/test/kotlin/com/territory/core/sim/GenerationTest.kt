@@ -56,6 +56,25 @@ class GenerationTest {
     }
 
     @Test
+    fun `capacity is exposed per owner and is zero for neutrals`() {
+        val m =
+            match(
+                node(100, 100, 1, 1, NodeType.FACTORY),
+                node(500, 500, 0, 7, NodeType.FORTRESS),
+                node(900, 1500, 2, 1, NodeType.FORTRESS),
+                modifiers =
+                    mapOf(
+                        2 to
+                            com.territory.core.model
+                                .PlayerModifiers(capacityPermille = 1500),
+                    ),
+            )
+        assertEquals(30_000, m.capacityMilli(0))
+        assertEquals(0, m.capacityMilli(1))
+        assertEquals(120_000, m.capacityMilli(2))
+    }
+
+    @Test
     fun `neutral nodes do not generate`() {
         val m = match(node(100, 100, 1, 1), node(500, 500, 0, 7), node(900, 1500, 2, 1))
         m.run(SimTime.TICKS_PER_SECOND * 10)

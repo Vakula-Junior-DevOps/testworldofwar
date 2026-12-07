@@ -86,6 +86,9 @@ class ArrivalTest {
         assertEquals(400_000, fleet.distanceMu)
         assertEquals(5_000, fleet.traveledMu)
         assertEquals(12, fleet.progressMilli)
+        assertEquals(0, fleet.previousTraveledMu)
+        m.step()
+        assertEquals(5_000, fleet.previousTraveledMu)
         assertEquals(0, fleet.fromNode)
         assertEquals(10, fleet.count)
     }

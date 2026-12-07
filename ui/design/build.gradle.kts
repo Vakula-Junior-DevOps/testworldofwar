@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -30,6 +31,13 @@ kotlin {
     )
 }
 
+// JVM-тести читають справжній assets/config/motion.json з кореня репозиторію.
+tasks.withType<Test>().configureEach {
+    systemProperty("territory.root", rootDir.absolutePath)
+}
+
 dependencies {
+    api(project(":core:model"))
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
 }
