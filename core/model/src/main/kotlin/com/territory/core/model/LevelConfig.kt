@@ -18,7 +18,8 @@ data class LevelConfig(
 ) {
     init {
         require(width > 0 && height > 0) { "level $id: field size must be positive" }
-        require(players.isNotEmpty()) { "level $id: no players" }
+        // У кожному матчі є щонайменше один суперник (GAME_DESIGN.md §2.5).
+        require(players.size >= MIN_PLAYERS) { "level $id: needs at least $MIN_PLAYERS players" }
         require(players.map { it.id }.distinct().size == players.size) { "level $id: duplicate player ids" }
         players.forEach { require(it.id >= 1) { "level $id: player ids start at 1" } }
         val playerIds = players.map { it.id }.toSet()
@@ -34,6 +35,9 @@ data class LevelConfig(
     companion object {
         /** Власник нейтрального вузла. */
         const val NEUTRAL_OWNER: Int = 0
+
+        /** Мінімум учасників: гравець і щонайменше один суперник. */
+        const val MIN_PLAYERS: Int = 2
     }
 }
 

@@ -53,9 +53,24 @@ class VictoryTest {
     }
 
     @Test
-    fun `single player level is not ended by elimination rule`() {
-        val m = match(node(100, 100, 1, 10), node(500, 500, 0, 5), players = 1)
-        m.run(100)
+    fun `neutral nodes left on the map do not prevent victory`() {
+        val m = match(node(100, 100, 1, 40), node(100, 500, 2, 1), node(900, 1500, 0, 50), node(500, 800, 0, 30))
+        m.send(1, to = 1, 0)
+        m.runUntilNoFleets()
+        assertTrue(m.isOver)
+        assertEquals(1, m.winner)
+        assertEquals(listOf(0, 0), m.nodes.drop(2).map { it.owner })
+    }
+
+    @Test
+    fun `with three players the last one standing wins`() {
+        val m = match(node(100, 100, 1, 40), node(100, 500, 2, 1), node(100, 900, 3, 1), players = 3)
+        m.send(1, to = 1, 0)
+        m.runUntilNoFleets()
         assertFalse(m.isOver)
+        m.send(1, to = 2, 0, 1)
+        m.runUntilNoFleets()
+        assertTrue(m.isOver)
+        assertEquals(1, m.winner)
     }
 }

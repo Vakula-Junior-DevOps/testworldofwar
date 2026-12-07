@@ -45,8 +45,17 @@ class ConfigJsonTest {
     @Test(expected = IllegalArgumentException::class)
     fun `unknown owner is rejected`() {
         ConfigJson.parseLevel(
-            """{"id":"x","name":"x","width":10,"height":10,"players":[{"id":1,"kind":"HUMAN"}],
+            """{"id":"x","name":"x","width":10,"height":10,"players":[{"id":1,"kind":"HUMAN"},{"id":2,"kind":"BOT"}],
                "nodes":[{"x":1,"y":1,"owner":3,"units":1,"type":"NORMAL"}]}""",
+        )
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `level without an opponent is rejected`() {
+        ConfigJson.parseLevel(
+            """{"id":"x","name":"x","width":10,"height":10,"players":[{"id":1,"kind":"HUMAN"}],
+               "nodes":[{"x":1,"y":1,"owner":1,"units":1,"type":"NORMAL"},
+                        {"x":5,"y":5,"owner":0,"units":5,"type":"NORMAL"}]}""",
         )
     }
 
