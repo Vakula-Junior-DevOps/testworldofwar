@@ -20,7 +20,7 @@ class Match(
             .sorted()
 
     private val rules = MatchRules(config, playerIds)
-    private val nodeList: List<Node> = createNodes()
+    private val nodeList: List<Node> = createNodes(config)
     private val fleetList = ArrayList<Fleet>()
     private val pending = ArrayList<Command>()
     private var nextFleetId = 0
@@ -52,6 +52,12 @@ class Match(
     fun isAlive(playerId: Int): Boolean =
         nodeList.any { it.owner == playerId } || fleetList.any { it.owner == playerId }
 
+    /** Ємність вузла [nodeId] для його поточного власника в milli; для нейтрального — 0 (не генерує). */
+    fun capacityMilli(nodeId: Int): Int {
+        val node = nodeList[nodeId]
+        return if (node.owner == LevelConfig.NEUTRAL_OWNER) 0 else rules.capacityMilli(node.owner, node.type)
+    }
+
     /** Один тік (ARCHITECTURE.md §3.6). Повертає події для рендера. Після кінця матчу нічого не робить. */
     fun step(): List<MatchEvent> {
         if (isOver) return emptyList()
@@ -63,19 +69,6 @@ class Match(
         tick++
         return events
     }
-
-    private fun createNodes(): List<Node> =
-        config.level.nodes.mapIndexed { index, spec ->
-            val bonus = if (spec.owner == LevelConfig.NEUTRAL_OWNER) 0 else config.modifiersOf(spec.owner).startBonus
-            Node(
-                id = index,
-                xMu = spec.x * MILLI,
-                yMu = spec.y * MILLI,
-                type = spec.type,
-                owner = spec.owner,
-                unitsMilli = (spec.units + bonus) * MILLI,
-            )
-        }
 
     // 1. Команди: у порядку playerId, далі в порядку надходження (sortedBy стабільний).
     private fun applyCommands(events: MutableList<MatchEvent>) {
@@ -176,6 +169,19 @@ class Match(
         }
     }
 }
+
+private fun createNodes(config: MatchConfig): List<Node> =
+    config.level.nodes.mapIndexed { index, spec ->
+        val bonus = if (spec.owner == LevelConfig.NEUTRAL_OWNER) 0 else config.modifiersOf(spec.owner).startBonus
+        Node(
+            id = index,
+            xMu = spec.x * MILLI,
+            yMu = spec.y * MILLI,
+            type = spec.type,
+            owner = spec.owner,
+            unitsMilli = (spec.units + bonus) * MILLI,
+        )
+    }
 
 /** Похідні числа матчу з балансу й модифікаторів, пораховані один раз. Масиви — за id гравця й типом. */
 internal class MatchRules(

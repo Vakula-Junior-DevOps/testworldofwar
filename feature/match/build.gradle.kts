@@ -30,6 +30,10 @@ kotlin {
     )
 }
 
+tasks.withType<Test>().configureEach {
+    systemProperty("territory.root", rootDir.absolutePath)
+}
+
 dependencies {
     implementation(project(":core:model"))
     implementation(project(":core:sim"))

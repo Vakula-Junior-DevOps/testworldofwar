@@ -1,0 +1,20 @@
+{
+  "nodeAppear": { "durationMs": 350, "staggerMs": 40, "fromRotationDeg": 45, "easing": "easeOutBack" },
+  "launchRecoil": { "durationMs": 120, "distanceDp": 4, "easing": "easeOutCubic" },
+  "hit": { "durationMs": 150, "shiftDp": 3, "numberBumpScale": 1.35, "easing": "easeOutCubic" },
+  "capture": {
+    "durationMs": 300,
+    "rotationDeg": 90,
+    "easing": "easeOutBack",
+    "shardsMin": 2,
+    "shardsMax": 4,
+    "shardLengthDp": 16,
+    "shardWidthDp": 4,
+    "shardDistanceDp": 42,
+    "shardDurationMs": 380,
+    "shardEasing": "easeOutCubic",
+    "shakeDp": 6,
+    "shakeMs": 150
+  },
+  "fleet": { "wobbleAmplitudeDp": 1.5, "wobblePeriodMs": 900 }
+}

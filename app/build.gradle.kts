@@ -38,6 +38,13 @@ android {
     buildFeatures {
         compose = true
     }
+
+    // Конфіги й рівні живуть у корені репозиторію (assets/), спільні з харнесом core:balance.
+    sourceSets {
+        getByName("main") {
+            assets.directories.add(rootProject.file("assets").path)
+        }
+    }
 }
 
 kotlin {
