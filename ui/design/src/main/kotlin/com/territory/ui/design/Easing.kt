@@ -50,21 +50,20 @@ enum class Easing {
             EASE_OUT_ELASTIC -> elastic(x)
         }
     }
-
-    private companion object {
-        const val HALF = 0.5f
-        const val BACK_C1 = 1.70158f
-        const val BACK_C3 = BACK_C1 + 1f
-        const val ELASTIC_C4 = (2.0 * PI / 3.0).toFloat()
-        const val ELASTIC_DECAY = -10f
-        const val ELASTIC_FREQ = 10f
-        const val ELASTIC_PHASE = 0.75f
-
-        fun elastic(x: Float): Float =
-            when (x) {
-                0f -> 0f
-                1f -> 1f
-                else -> 2f.pow(ELASTIC_DECAY * x) * sin((x * ELASTIC_FREQ - ELASTIC_PHASE) * ELASTIC_C4) + 1f
-            }
-    }
 }
+
+// Константи поза companion: у @Serializable enum приватний companion ламає генерований serializer() (Kotlin IR).
+private const val HALF = 0.5f
+private const val BACK_C1 = 1.70158f
+private const val BACK_C3 = BACK_C1 + 1f
+private const val ELASTIC_C4 = (2.0 * PI / 3.0).toFloat()
+private const val ELASTIC_DECAY = -10f
+private const val ELASTIC_FREQ = 10f
+private const val ELASTIC_PHASE = 0.75f
+
+private fun elastic(x: Float): Float =
+    when (x) {
+        0f -> 0f
+        1f -> 1f
+        else -> 2f.pow(ELASTIC_DECAY * x) * sin((x * ELASTIC_FREQ - ELASTIC_PHASE) * ELASTIC_C4) + 1f
+    }
