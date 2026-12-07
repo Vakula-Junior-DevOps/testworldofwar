@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build · lint · test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      # Android SDK is preinstalled on ubuntu-latest (ANDROID_HOME, licenses accepted);
+      # AGP downloads a missing platform by itself.
+
+      # `build` already runs check (unit tests, android lint, ktlintCheck, detekt,
+      # verifyNoAndroidDependencies); the explicit tasks keep the CLAUDE.md gate visible.
+      - name: Build, lint and test
+        run: ./gradlew build ktlintCheck detekt test --stacktrace
+
+      - name: Upload reports
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: reports
+          path: '**/build/reports/'
