@@ -166,10 +166,9 @@ class Match(
         }
     }
 
-    // 6. Перемога: лишився не більше ніж один живий учасник. Рівень з одним учасником
-    // цим правилом не завершується (умова перемоги для нього — питання Фази 5).
+    // 6. Перемога (GAME_DESIGN.md §2.5): на мапі лишився один учасник. Нейтральні вузли
+    // не враховуються. Учасників завжди щонайменше двоє — це гарантує LevelConfig.
     private fun checkVictory() {
-        if (playerIds.size < 2) return
         val alive = playerIds.filter { isAlive(it) }
         if (alive.size <= 1) {
             isOver = true
