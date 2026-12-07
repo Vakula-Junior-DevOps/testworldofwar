@@ -1,0 +1,11 @@
+# Нормалізуємо текстові файли до LF у репозиторії.
+* text=auto eol=lf
+
+# Windows-скрипти мають лишатися CRLF.
+*.bat text eol=crlf
+
+# Бінарні файли — не чіпати.
+*.jar binary
+*.webp binary
+*.png binary
+*.zip binary
