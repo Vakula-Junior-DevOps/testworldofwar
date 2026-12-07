@@ -1,0 +1,19 @@
+{
+  "id": "test_01",
+  "name": "Test 01",
+  "width": 1000,
+  "height": 1600,
+  "players": [
+    { "id": 1, "kind": "BOT", "difficulty": "NORMAL" },
+    { "id": 2, "kind": "BOT", "difficulty": "NORMAL" }
+  ],
+  "nodes": [
+    { "x": 200, "y": 1400, "owner": 1, "units": 20, "type": "NORMAL" },
+    { "x": 800, "y": 200, "owner": 2, "units": 20, "type": "NORMAL" },
+    { "x": 200, "y": 1000, "owner": 0, "units": 10, "type": "FACTORY" },
+    { "x": 800, "y": 600, "owner": 0, "units": 10, "type": "FACTORY" },
+    { "x": 500, "y": 800, "owner": 0, "units": 30, "type": "FORTRESS" },
+    { "x": 800, "y": 1200, "owner": 0, "units": 15, "type": "NORMAL" },
+    { "x": 200, "y": 400, "owner": 0, "units": 15, "type": "NORMAL" }
+  ]
+}

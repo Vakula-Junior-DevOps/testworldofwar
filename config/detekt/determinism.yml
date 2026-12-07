@@ -1,0 +1,5 @@
+# Підключається тільки для core:sim (разом із detektPlugins(:tools:detekt-rules)).
+determinism:
+  active: true
+  DeterminismViolation:
+    active: true

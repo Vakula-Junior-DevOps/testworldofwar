@@ -51,3 +51,6 @@ include(":feature:shop")
 include(":feature:pass")
 
 include(":ui:design")
+
+// Інструменти збірки (не частина гри).
+include(":tools:detekt-rules")

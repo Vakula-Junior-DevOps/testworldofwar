@@ -33,6 +33,10 @@ jobs:
       - name: Build, lint and test
         run: ./gradlew build ktlintCheck detekt test --stacktrace
 
+      # Smoke test of the headless harness: a full scripted match on test_01.
+      - name: Harness dump (test_01)
+        run: ./gradlew :core:balance:run --args="--level test_01 --dump" --quiet | tail -n 3
+
       - name: Upload reports
         if: failure()
         uses: actions/upload-artifact@v5

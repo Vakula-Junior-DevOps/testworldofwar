@@ -1,8 +1,9 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
 }
 
-// Чистий Kotlin/JVM. Ніяких android.*/androidx.* (CLAUDE.md правило 1, ARCHITECTURE.md §2).
+// Чистий Kotlin/JVM: data-класи, enum'и, конфіги (ARCHITECTURE.md §2).
 kotlin {
     jvmToolchain(
         libs.versions.jvmToolchain
@@ -12,5 +13,11 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.junit)
+}
+
+// Тести читають справжні assets/config/*.json і assets/levels/*.json з кореня репозиторію.
+tasks.test {
+    systemProperty("territory.root", rootDir.absolutePath)
 }
