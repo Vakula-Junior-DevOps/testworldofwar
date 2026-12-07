@@ -1,0 +1,9 @@
+{
+  "fleetSpeedUnitsPerSec": 100,
+  "sendPermille": 500,
+  "nodeTypes": {
+    "NORMAL": { "genRateMilliPerSec": 1000, "capacity": 50, "attackerPermille": 1000 },
+    "FACTORY": { "genRateMilliPerSec": 2000, "capacity": 30, "attackerPermille": 1000 },
+    "FORTRESS": { "genRateMilliPerSec": 500, "capacity": 80, "attackerPermille": 670 }
+  }
+}
